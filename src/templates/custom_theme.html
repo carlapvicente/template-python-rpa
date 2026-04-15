@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório RPA - Custom</title>
+    <style>
+        /* Identidade Visual TRON (Personalizada) */
+        :root {
+            /* 1. Base e Estrutura */
+            --bg: #070A12;
+            --surface: #FFFFFF0A;
+            --surface-2: #FFFFFF0F;
+            --text: #FFFFFFE6;
+            --muted: #FFFFFFB3;
+
+            /* 2. Cores Primárias (Neon) */
+            --cyan: #00E5FF;
+            --magenta: #FF2DAA;
+            --violet: #7C4DFF;
+
+            /* 4. Acentos e Alertas */
+            --success: #1BE758;
+            --caution: #FF416C;
+            --accent-gold: #FFD700;
+
+            /* 5. Bordas e Efeitos */
+            --border: #00E5FF47;
+            --border-strong: #00E5FF8C;
+            
+            /* Configuração de Glow (Neon) */
+            --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.4);
+            --glow-success: 0 0 12px rgba(27, 231, 88, 0.4);
+            --glow-fail: 0 0 12px rgba(255, 65, 108, 0.4);
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 20px; 
+        }
+        
+        /* Cabeçalho Estilo TRON */
+        .header { 
+            padding: 20px; 
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px; 
+            backdrop-filter: blur(10px); /* Efeito de vidro */
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--text);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Status do Header com Glow */
+        .header-success { border-left: 4px solid var(--success); box-shadow: var(--glow-success); }
+        .header-fail { border-left: 4px solid var(--caution); box-shadow: var(--glow-fail); }
+        
+        .logo { max-height: 60px; padding: 5px; }
+        
+        h1 { margin: 0; font-size: 24px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 5px rgba(255,255,255,0.2); }
+        
+        .execution-data { margin-top: 10px; font-size: 14px; color: var(--muted); }
+        .execution-data p { margin: 5px 0; }
+        
+        /* Tabela Futurista */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 25px; background: var(--surface); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+        
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        
+        th { background-color: var(--surface-2); color: var(--cyan); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; border-bottom: 2px solid var(--border-strong); text-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
+        
+        tr:hover { background-color: var(--surface-2); transition: background-color 0.3s ease; }
+        
+        /* Badges de Status (Neon Text) */
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; border: 1px solid transparent; letter-spacing: 0.5px; }
+        
+        .PASS { color: var(--success); border-color: var(--success); background-color: rgba(27, 231, 88, 0.1); box-shadow: 0 0 5px rgba(27, 231, 88, 0.2); }
+        .FAIL { color: var(--caution); border-color: var(--caution); background-color: rgba(255, 65, 108, 0.1); box-shadow: 0 0 5px rgba(255, 65, 108, 0.2); }
+        .INFO { color: var(--cyan); border-color: var(--cyan); background-color: rgba(0, 229, 255, 0.1); }
+
+        /* Thumbnails */
+        .thumbnail { max-width: 150px; border: 1px solid var(--border); border-radius: 4px; padding: 2px; transition: all 0.3s; opacity: 0.8; }
+        .thumbnail:hover { transform: scale(1.05); border-color: var(--cyan); opacity: 1; box-shadow: var(--glow-cyan); }
+        
+        .footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 1px; opacity: 0.5; }
+
+        /* Área de Estatísticas e Gráfico */
+        .stats-container { display: flex; gap: 15px; margin-top: 20px; margin-bottom: 10px; }
+        .stat-box { background: var(--surface); border: 1px solid var(--border); padding: 15px; border-radius: 8px; flex: 1; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .stat-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-value { font-size: 24px; font-weight: bold; color: var(--text); }
+        .pass-value { color: var(--success); text-shadow: var(--glow-success); }
+        .fail-value { color: var(--caution); text-shadow: var(--glow-fail); }
+
+        .progress-bar-container { width: 100%; height: 8px; background-color: var(--surface-2); border-radius: 4px; overflow: hidden; display: flex; margin-bottom: 30px; border: 1px solid var(--border); }
+        .progress-bar { height: 100%; }
+        .progress-bar.pass { background-color: var(--success); box-shadow: 0 0 10px var(--success); }
+        .progress-bar.fail { background-color: var(--caution); box-shadow: 0 0 10px var(--caution); }
+    </style>
+</head>
+<body>
+    <div class="header {{ status_class }}">
+        <div>
+            <h1>Relatório de Execução do Robô</h1>
+            <div class="execution-data">
+                <p><strong>Data de Início:</strong> {{ start_time }}</p>
+                <p><strong>Duração Total:</strong> {{ duration }}</p>
+                <p><strong>Status Final:</strong> {{ final_status }}</p>
+            </div>
+        </div>
+        <!-- Logo (estrutura restaurada) -->
+        <img src="../assets/logo.png" alt="Logo da Empresa" class="logo">
+    </div>
+
+    <!-- Estatísticas e Gráfico -->
+    <div class="stats-container">
+        <div class="stat-box">
+            <span class="stat-label">Sucesso</span>
+            <span class="stat-value pass-value">{{ stats.pass }}</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Falhas</span>
+            <span class="stat-value fail-value">{{ stats.fail }}</span>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar pass" {{ stats.pass_bar_style }}></div>
+        <div class="progress-bar fail" {{ stats.fail_bar_style }}></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 100px;">Hora</th>
+                <th style="width: 100px;">Status</th>
+                <th style="width: 30%;">Descrição</th>
+                <th>Detalhes</th>
+                <th style="width: 160px;">Evidência</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for step in steps %}
+            <tr>
+                <td>{{ step.time }}</td>
+                <td><span class="status-badge {{ step.status }}">{{ step.status }}</span></td>
+                <td><strong>{{ step.description }}</strong></td>
+                <td>{{ step.details }}</td>
+                <td>
+                    {% if step.screenshot %}
+                        <a href="{{ step.screenshot }}" target="_blank">
+                            <img src="{{ step.screenshot }}" class="thumbnail" alt="Screenshot">
+                        </a>
+                    {% else %}
+                        <span style="color: #555;">-</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Gerado automaticamente por Template Python RPA • {{ start_time }}
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Python / UV
+__pycache__/
+*.py[cod]
+.venv/
+.python-version
+uv.lock
+
+# Variáveis de Ambiente e Segredos
+.env
+
+# Logs e Saídas
+*.log
+output/
+!output/.gitkeep  # (Opcional: se quiser manter a pasta output vazia no git)
+
+# IDEs
+.vscode/
+.idea/
